@@ -115,6 +115,11 @@ System.out.println("Encrypted file: " + fileName + ".encrypted");
             System.out.println("Enter your AES key");
             String encodedKey=input.nextLine();
             
+            if (encodedKey.isEmpty()) {
+                System.out.println("AES key can't be empty");
+                return;
+            }
+            
             try  {
                 byte [] fileData = Files.readAllBytes(Path.of(fileName));
                 
@@ -130,6 +135,10 @@ System.out.println("Encrypted file: " + fileName + ".encrypted");
                 System.arraycopy(fileData, 16, encryptedData, 0, encryptedData.length);
                 
                 byte [] keyBytes = Base64.getDecoder().decode(encodedKey);
+                if (keyBytes.length!=32) {
+                    System.out.println("Invalid AES key, please enter a valid key");
+                    return;
+                }
                 SecretKey secretKey = new SecretKeySpec(keyBytes, "AES");
                 
                 Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
