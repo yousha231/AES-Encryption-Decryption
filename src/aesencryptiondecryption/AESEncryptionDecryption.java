@@ -62,6 +62,12 @@ public class AESEncryptionDecryption {
             
             String fileName=input.nextLine();
             
+            
+            if (fileName.isEmpty()) {
+                System.out.println("Filename can't be empty, please enter a file name");
+                return;
+            }
+            
             try {
                 byte[] fileData = Files.readAllBytes(Path.of(fileName));
                 KeyGenerator keyGen = KeyGenerator.getInstance("AES");
@@ -100,6 +106,11 @@ System.out.println("Encrypted file: " + fileName + ".encrypted");
         public static void decryptFile(Scanner input) {
             System.out.println("Enter the name of the encrypted file");
             String fileName = input.nextLine();
+            
+            if (fileName.isEmpty()) {
+                System.out.println("Filename can't be empty, please enter a file name");
+                return;
+            }
             
             System.out.println("Enter your AES key");
             String encodedKey=input.nextLine();
