@@ -3,13 +3,14 @@ package aesencryptiondecryption;
 import java.util.Scanner;
 import java.io.IOException;
 import javax.crypto.Cipher;
+import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
-import javax.crypto.spec.GCMParameterSpec;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.security.GeneralSecurityException;
 
 
 public class AESEncryptionDecryption {
@@ -62,10 +63,36 @@ public class AESEncryptionDecryption {
             
             try {
                 byte[] fileData = Files.readAllBytes(Path.of(fileName));
-                System.out.println("File loaded!");
+                KeyGenerator keyGen = KeyGenerator.getInstance("AES");
+                keyGen.init(256);
+                SecretKey secretKey = keyGen.generateKey();
+                byte[] iv = new byte [16];
+                new SecureRandom().nextBytes(iv);
+                String encodedKey = Base64.getEncoder().encodeToString(secretKey.getEncoded());
+
+Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+cipher.init(Cipher.ENCRYPT_MODE, secretKey, new IvParameterSpec(iv));
+
+byte[] encryptedData = cipher.doFinal(fileData);
+
+byte[] output = new byte[iv.length + encryptedData.length];
+
+System.arraycopy(iv, 0, output, 0, iv.length);
+System.arraycopy(encryptedData, 0, output, iv.length, encryptedData.length);
+
+Files.write(Path.of(fileName + ".encrypted"), output);
+
+System.out.println("Your AES key: " + encodedKey);
+System.out.println("File encrypted successfully!");
+System.out.println("Encrypted file: " + fileName + ".encrypted");
                 
             } catch (IOException e) {
                   System.out.println("Error reading File" + e.getMessage());
+            }
+            
+            catch (GeneralSecurityException e) {
+                System.out.println("Encryption Error:"+ e.getMessage());
+            
             }
         }
     }
