@@ -94,7 +94,7 @@ System.out.println("File encrypted successfully!");
 System.out.println("Encrypted file: " + fileName + ".encrypted");
                 
             } catch (IOException e) {
-                  System.out.println("Error reading File" + e.getMessage());
+                  System.out.println("File not found or cannot be read.");
             }
             
             catch (GeneralSecurityException e) {
@@ -143,7 +143,7 @@ System.out.println("Encrypted file: " + fileName + ".encrypted");
                 System.out.println("Decrypted file:" + fileName +"decrypted");
                 
             } catch (IOException e) {
-                System.out.println("Error reading the file:" + e.getMessage());
+                System.out.println("File not found or cannot be read.");
                 
             } catch (GeneralSecurityException |IllegalArgumentException e) {
                 System.out.println("Decryption not successful, check your AES key or file.");
