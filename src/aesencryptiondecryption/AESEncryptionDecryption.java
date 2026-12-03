@@ -1,20 +1,45 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package aesencryptiondecryption;
 
-/**
- *
- * @author khali
- */
+import java.util.Scanner;
+
 public class AESEncryptionDecryption {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+
+        Scanner input = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println("\n===== AES FILE ENCRYPTION =====");
+            System.out.println("1. Encrypt a File");
+            System.out.println("2. Decrypt a File");
+            System.out.println("3. Quit");
+            System.out.print("Enter your choice: ");
+
+            String choice = input.nextLine();
+
+            switch (choice) {
+
+                case "1":
+                    System.out.println("Encryption selected.");
+                    break;
+
+                case "2":
+                    System.out.println("Decryption selected.");
+                    break;
+
+                case "3":
+                    System.out.println("Exit application.");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please choose 1, 2 or 3.");
+                    break;
+            }
+        }
+
+        input.close();
     }
-    
 }
