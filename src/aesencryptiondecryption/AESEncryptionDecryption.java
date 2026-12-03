@@ -1,6 +1,16 @@
 package aesencryptiondecryption;
 
 import java.util.Scanner;
+import java.io.IOException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.SecureRandom;
+import java.util.Base64;
+
 
 public class AESEncryptionDecryption {
 
@@ -22,11 +32,11 @@ public class AESEncryptionDecryption {
             switch (choice) {
 
                 case "1":
-                    System.out.println("Encryption selected.");
+                    encryptFile(input);
                     break;
 
                 case "2":
-                    System.out.println("Decryption selected.");
+                    System.out.println("Decryption selected");
                     break;
 
                 case "3":
@@ -41,5 +51,21 @@ public class AESEncryptionDecryption {
         }
 
         input.close();
+        
     }
-}
+        
+        public static void encryptFile (Scanner input) {
+        
+            System.out.println("Enter the name of file you want to encrypt");
+            
+            String fileName=input.nextLine();
+            
+            try {
+                byte[] fileData = Files.readAllBytes(Path.of(fileName));
+                System.out.println("File loaded!");
+                
+            } catch (IOException e) {
+                  System.out.println("Error reading File" + e.getMessage());
+            }
+        }
+    }
