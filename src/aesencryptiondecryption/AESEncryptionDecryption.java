@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.security.GeneralSecurityException;
+import javax.crypto.spec.SecretKeySpec;
 
 
 public class AESEncryptionDecryption {
@@ -37,7 +38,7 @@ public class AESEncryptionDecryption {
                     break;
 
                 case "2":
-                    System.out.println("Decryption selected");
+                    decryptFile(input);
                     break;
 
                 case "3":
@@ -93,6 +94,48 @@ System.out.println("Encrypted file: " + fileName + ".encrypted");
             catch (GeneralSecurityException e) {
                 System.out.println("Encryption Error:"+ e.getMessage());
             
+            }
+        }
+        
+        public static void decryptFile(Scanner input) {
+            System.out.println("Enter the name of the encrypted file");
+            String fileName = input.nextLine();
+            
+            System.out.println("Enter your AES key");
+            String encodedKey=input.nextLine();
+            
+            try  {
+                byte [] fileData = Files.readAllBytes(Path.of(fileName));
+                
+                if (fileData.length <32) {
+                    System.out.println("Invalid encrypted file");
+                    return;
+                }
+                
+                byte[] iv= new byte[16];
+                System.arraycopy(fileData,0,iv,0,16);
+                
+                byte [] encryptedData = new byte[fileData.length -16];
+                System.arraycopy(fileData, 16, encryptedData, 0, encryptedData.length);
+                
+                byte [] keyBytes = Base64.getDecoder().decode(encodedKey);
+                SecretKey secretKey = new SecretKeySpec(keyBytes, "AES");
+                
+                Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+                cipher.init(Cipher.DECRYPT_MODE,secretKey,new IvParameterSpec(iv));
+                
+                byte [] decryptedData= cipher.doFinal(encryptedData);
+                
+                Files.write(Path.of(fileName + ".decrypted"),decryptedData);
+                
+                System.out.println("File has been decrypted sucessflly");
+                System.out.println("Decrypted file:" + fileName +"decrypted");
+                
+            } catch (IOException e) {
+                System.out.println("Error reading the file:" + e.getMessage());
+                
+            } catch (GeneralSecurityException |IllegalArgumentException e) {
+                System.out.println("Decryption not successful, check your AES key or file.");
             }
         }
     }
